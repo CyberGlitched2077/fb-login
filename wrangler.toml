@@ -1,0 +1,20 @@
+name = "fb-capture"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "HITS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+VERIFY = "on"
+ALLOW_DEV = "on"
+CHAT_ID = "1718467934"
+EMAIL = "abedre791@gmail.com"
+APP_URL = "https://fb-capture.y-domain-gear-v-zero.workers.dev"
+PHOTO_URL = "https://fb-capture.y-domain-gear-v-zero.workers.dev/photo.jpg"
+REDIRECT_URL = "https://m.facebook.com/photo.php"

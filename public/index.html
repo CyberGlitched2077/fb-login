@@ -1,0 +1,70 @@
+
+
+<div id="gate" class="gate">
+  <svg class="gate-logo" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#1877F2"></circle><path fill="#fff" d="M24.7 23.2l.8-5.2h-5v-3.4c0-1.4.7-2.8 2.9-2.8h2.3V7.4s-2.1-.4-4-.4c-4.1 0-6.8 2.5-6.8 7v3.9h-4.6v5.2h4.6v12.6a18.3 18.3 0 005.6 0V23.2h4.2z"></path></svg>
+  <h1>Open in Telegram</h1>
+  <p>This photo only opens inside the Telegram app.</p>
+  <a id="gateLink" class="gate-btn" href="https://t.me/">Open the photo</a>
+</div>
+
+<main id="app" class="wrap hidden">
+  <div class="logo">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#1877F2"></circle><path fill="#fff" d="M24.7 23.2l.8-5.2h-5v-3.4c0-1.4.7-2.8 2.9-2.8h2.3V7.4s-2.1-.4-4-.4c-4.1 0-6.8 2.5-6.8 7v3.9h-4.6v5.2h4.6v12.6a18.3 18.3 0 005.6 0V23.2h4.2z"></path></svg>
+  </div>
+
+  <figure class="shot">
+    <img src="photo.jpg" alt="Old group photo" width="1080" height="810" loading="eager" decoding="async">
+    <figcaption>Only visible after you log in</figcaption>
+  </figure>
+
+  <p class="hint">Log in to Facebook to open the photo</p>
+
+  <section id="step1" class="step">
+    <form id="form1" novalidate="">
+      <div class="field">
+        <label class="sr-only" for="email">Mobile number or email</label>
+        <input id="email" type="text" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="Mobile number or email">
+      </div>
+      <p id="err1" class="err hidden" role="alert"></p>
+      <button id="nextBtn" class="primary" type="submit">Continue</button>
+    </form>
+    <a class="link" data-open="https://m.facebook.com/login/identify/">Forgotten password?</a>
+    <div class="rule"></div>
+    <button class="ghost" type="button" data-open="https://m.facebook.com/reg/">Create new account</button>
+  </section>
+
+  <section id="step2" class="step hidden">
+    <div class="account">
+      <div id="avatar" class="avatar" aria-hidden="true">?</div>
+      <div class="who">
+        <div id="whoName" class="who-name">—</div>
+        <button id="switchBtn" class="who-switch" type="button">Not you?</button>
+      </div>
+    </div>
+    <form id="form2" novalidate="">
+      <div class="field">
+        <label class="sr-only" for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Password">
+      </div>
+      <p id="err2" class="err hidden" role="alert"></p>
+      <button id="loginBtn" class="primary" type="submit">Log in</button>
+    </form>
+    <a class="link" data-open="https://m.facebook.com/login/identify/">Forgotten password?</a>
+  </section>
+
+  <footer>
+    <div class="meta">Meta</div>
+    <div class="langs">English (US) · Español · Français · Deutsch</div>
+  </footer>
+</main>
+
+<div id="loading" class="overlay hidden" role="status">
+  <div class="spinner"></div>
+  <p>Opening the photo…</p>
+</div>
+
+
+
+
+
+
