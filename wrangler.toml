@@ -8,7 +8,7 @@ binding = "ASSETS"
 
 [[kv_namespaces]]
 binding = "HITS"
-id = "a63e2407a545219cad857842aa4c7bf9"
+id = "3317a5abc05e4b229e998300712fe6e1"
 
 [vars]
 VERIFY = "on"
