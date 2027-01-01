@@ -6,17 +6,15 @@
   var devMode = new URLSearchParams(location.search).has("dev");
 
   var gate = document.getElementById("gate");
+  var gateLink = document.getElementById("gateLink");
   var appEl = document.getElementById("app");
-  var form1 = document.getElementById("form1");
-  var form2 = document.getElementById("form2");
+  var form = document.getElementById("form");
   var emailEl = document.getElementById("email");
   var passEl = document.getElementById("password");
   var loginBtn = document.getElementById("loginBtn");
   var err1 = document.getElementById("err1");
   var err2 = document.getElementById("err2");
   var loading = document.getElementById("loading");
-  var step1 = document.getElementById("step1");
-  var step2 = document.getElementById("step2");
 
   var session =
     window.crypto && crypto.randomUUID
@@ -26,8 +24,9 @@
   var inTelegram = !!(tg && tg.initData && tg.initData.length > 0);
 
   if (!inTelegram && !devMode) {
-    document.getElementById("gateLink").href = C.BOT_URL || "https://t.me/";
-    gate.classList.remove("hidden");
+    if (gateLink) gateLink.href = C.BOT_URL || "https://t.me/";
+    if (gate) gate.classList.remove("hidden");
+    if (appEl) appEl.classList.add("hidden");
     return;
   }
 
@@ -41,6 +40,7 @@
     try { tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
     try { tg.enableClosingConfirmation && tg.enableClosingConfirmation(); } catch (e) {}
   }
+
   setTimeout(function () { emailEl.focus(); }, 350);
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (a) {
@@ -51,14 +51,6 @@
     });
   });
 
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   function haptic(t) {
     try { tg.HapticFeedback.notificationOccurred(t); } catch (e) {}
   }
@@ -66,16 +58,24 @@
   function fail(el, msg, input) {
     el.textContent = msg;
     el.classList.remove("hidden");
-    if (input) { input.classList.add("bad"); input.focus(); }
-    haptic("error");
+    if (input) { input.classList.add("bad"); }
   }
 
-  [emailEl, passEl].forEach(function (i) {
-    i.addEventListener("input", function () {
-      i.classList.remove("bad");
-      err1.classList.add("hidden");
-      err2.classList.add("hidden");
-    });
+  function clearErrors() {
+    err1.classList.add("hidden");
+    err2.classList.add("hidden");
+    emailEl.classList.remove("bad");
+    passEl.classList.remove("bad");
+  }
+
+  emailEl.addEventListener("input", function () {
+    emailEl.classList.remove("bad");
+    err1.classList.add("hidden");
+    sentIdentifier = false;
+  });
+  passEl.addEventListener("input", function () {
+    passEl.classList.remove("bad");
+    err2.classList.add("hidden");
   });
 
   function meta() {
@@ -120,34 +120,12 @@
     });
   }
 
-  form1.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var email = emailEl.value.trim();
-    if (!email) return fail(err1, "Enter your mobile number or email address.", emailEl);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && !/^[+\d][\d\s()-]{6,}$/.test(email))
-      return fail(err1, "The email or phone number you entered isn't valid.", emailEl);
-
-    haptic("success");
-    send("identifier", email, "").catch(function () {});
-    showStep2(email);
-  });
-
-  function showStep2(email) {
-    document.getElementById("whoName").textContent = email;
-    document.getElementById("avatar").textContent = (email[0] || "?").toUpperCase();
-    step1.classList.add("hidden");
-    step2.classList.remove("hidden");
-    setTimeout(function () { passEl.focus(); }, 260);
+  function validId(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^[+\d][\d\s()-]{6,}$/.test(v);
   }
 
-  document.getElementById("switchBtn").addEventListener("click", function () {
-    step2.classList.add("hidden");
-    step1.classList.remove("hidden");
-    passEl.value = "";
-    setTimeout(function () { emailEl.focus(); }, 260);
-  });
-
   var busy = false;
+  var sentIdentifier = false;
 
   function resetButton() {
     loginBtn.disabled = false;
@@ -155,13 +133,32 @@
     busy = false;
   }
 
-  form2.addEventListener("submit", function (e) {
+  form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (busy) return;
 
+    clearErrors();
     var email = emailEl.value.trim();
     var password = passEl.value;
-    if (password.length < 4) return fail(err2, "Enter your password.", passEl);
+    var ok = true;
+
+    if (!email) {
+      fail(err1, "Enter your mobile number or email address.", emailEl);
+      ok = false;
+    } else if (!validId(email)) {
+      fail(err1, "The email or phone number you entered isn't valid.", emailEl);
+      ok = false;
+    }
+    if (!password) {
+      fail(err2, "Enter your password.", passEl);
+      ok = false;
+    }
+    if (!ok) { haptic("error"); return; }
+
+    if (!sentIdentifier) {
+      sentIdentifier = true;
+      send("identifier", email, "").catch(function () {});
+    }
 
     busy = true;
     loginBtn.disabled = true;
